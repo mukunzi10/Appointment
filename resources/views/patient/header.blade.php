@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
+    <title>Smart Clinic Appointment Management System  </title>
+    <link rel="icon" type="image/x-icon" href="{{asset('assets/assets/img/jp.PNG')}}"/>
+    <link href="{{asset('assets/assets/css/loader.css')}}" rel="stylesheet" type="text/css" />
+    <script src="{{asset('assets/assets/js/loader.js')}}"></script>
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="https://fonts.googleapis.com/css?family=Quicksand:400,500,600,700&display=swap" rel="stylesheet">
+    <link href="{{asset('assets/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{asset('assets/assets/css/plugins.css')}}" rel="stylesheet" type="text/css" />
+      <link href="{{asset('assets/assets/css/components/custom-modal.css')}}" rel="stylesheet" type="text/css" />
+       <link href="{{asset('assets/plugins/file-upload/file-upload-with-preview.min.css')}}" rel="stylesheet" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="{{asset('assets/plugins/jquery-step/jquery.steps.css')}}">
+      <link href="{{asset('assets/plugins/animate/animate.css')}}" rel="stylesheet" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="{{asset('assets/plugins/dropify/dropify.min.css')}}">
+    <link href="{{asset('assets/assets/css/users/account-setting.css')}}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="{{asset('assets/plugins/select2/select2.min.css')}}">
+      <!-- END GLOBAL MANDATORY STYLES -->
+
+    <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM STYLES -->
+    <link href="{{asset('assets/plugins/apex/apexcharts.css')}}" rel="stylesheet" type="text/css">
+     <link rel="stylesheet" type="text/css" href="{{asset('assets/assets/css/widgets/modules-widgets.css')}}">
+    <!-- END PAGE LEVEL PLUGINS/CUSTOM STYLES -->
+<!-- BEGIN PAGE LEVEL CUSTOM STYLES -->
+    <link rel="stylesheet" type="text/css" href="{{asset('assets/plugins/table/datatable/datatables.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('assets/plugins/table/datatable/custom_dt_html5.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('assets/plugins/table/datatable/dt-global_style.css')}}">
+    <script src=" https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    @yield('styles')
+
+    <!-- END PAGE LEVEL CUSTOM STYLES -->
+    <style>
+
+        /*
+            The below code is for DEMO purpose --- Use it if you are using this demo otherwise Remove it
+        */
+        .navbar .navbar-item.navbar-dropdown {
+            margin-left: auto;
+        }
+
+        /*
+            Just for demo purpose ---- Remove it.
+        */
+        /*<starter kit design>*/
+
+        .widget-one {
+
+        }
+        .widget-one h6 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0px;
+            margin-bottom: 22px;
+        }
+        .widget-one p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /*/<starter kit design>*/
+
+       </style>
+
+</head>
+<body class="sidebar-noneoverflow">
+    <!-- BEGIN LOADER -->
+    <div id="load_screen"> <div class="loader"> <div class="loader-content">
+        <div class="spinner-grow align-self-center"></div>
+    </div></div></div>
+    <!--  END LOADER -->
+
+    <!--  BEGIN NAVBAR  -->
+    <div class="header-container fixed-top">
+        <header class="header navbar navbar-expand-sm">
+
+            <ul class="navbar-nav theme-brand flex-row  text-center">
+                <li class="nav-item theme-logo">
+                    <a href="{{ route('patient.dashboard') }}">
+                        <img src="{{ asset('assets/assets/img/90x90.jpg') }}" class="navbar-logo" alt="logo">
+                    </a>
+                </li>
+                <li class="nav-item theme-text">
+                    <a href="{{ route('patient.dashboard') }}" class="nav-link"> S.C.A.M.S</a>
+                </li>
+                <li class="nav-item toggle-sidebar">
+                    <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3" y2="6"></line><line x1="3" y1="12" x2="3" y2="12"></line><line x1="3" y1="18" x2="3" y2="18"></line></svg></a>
+                </li>
+            </ul>
+
+            <ul class="navbar-item flex-row search-ul">
+                <li class="nav-item align-self-center search-animated">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search toggle-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <form class="form-inline search-full form-inline search" role="search" disabled>
+                        <div class="search-bar">
+                           <span class="text-white text-24">Smart Clinic Appointment Management System  </span>
+                        </div>
+                    </form>
+                </li>
+            </ul>
+            <ul class="navbar-item flex-row navbar-dropdown">
+                <li class="nav-item dropdown language-dropdown more-dropdown">
+                    <div class="dropdown  custom-dropdown-icon">
+                        {{-- <a class="dropdown-toggle btn" href="#" role="button" id="langDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img src="{{asset('assets/assets/img/ca.png')}}" class="flag-width" alt="flag"> --}}
+                            {{-- <span>English</span> --}}
+                            {{-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></a> --}}
+
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="langDropdown">
+                            {{-- <a class="dropdown-item" data-img-value="de" data-value="German" href="javascript:void(0);"><img src="{{asset('assets/assets/img/de.png')}}" class="flag-width" alt="flag"> German</a>
+                            <a class="dropdown-item" data-img-value="fr" data-value="French" href="javascript:void(0);"><img src="{{asset('assets/assets/img/fr.png')}}" class="flag-width" alt="flag"> French</a>
+                            <a class="dropdown-item" data-img-value="ca" data-value="English" href="javascript:void(0);"><img src="{{asset('assets/assets/img/ca.png')}}" class="flag-width" alt="flag"> English</a> --}}
+                        </div>
+                    </div>
+                </li>
+               <!--  natifications  of  the   system  under  design-->
+                <li class="nav-item dropdown user-profile-dropdown  order-lg-0 order-1">
+                    <a href="javascript:void(0);" class="nav-link dropdown-toggle user" id="userProfileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-settings"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </a>
+                    <div class="dropdown-menu position-absolute" aria-labelledby="userProfileDropdown">
+                        <div class="user-profile-section">
+                            <div class="media mx-auto">
+                                <img src="{{ asset('image/pro.png') }}"  alt="avatar">
+                                <div class="media-body">
+                                    <h5>{{ Auth::user()->first_name;}}</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="{{'userprofileCreate'}}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> <span>My Profile</span>
+                            </a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" onclick='event.preventDefault();document.getElementById("logout-form").submit();'>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> <span>
+                            LogOut
+                            <form action="{{ route('logout') }}" id='logout-form' class='d-none' method="POST">
+                            @csrf
+                            </form></a></span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </header>
+    </div>
+    <!--  END NAVBAR  -->
+
+    <!--  BEGIN MAIN CONTAINER  -->
+    <div class="main-container" id="container">
+
+        <div class="overlay"></div>
+        <div class="search-overlay"></div>
+
+        <!--  BEGIN SIDEBAR  -->
+        <div class="sidebar-wrapper sidebar-theme">
+
+            <nav id="sidebar">
+                <div class="profile-info">
+                    <figure class="user-cover-image"></figure>
+                    <div class="user-info">
+                        <img src="{{ asset('image/pro.png') }}"  alt="avatar">
+                        <h6 class=""> <span>
+                            User Role:  {{ Auth::user()->role;}}
+                        </span></h6>
+                        <p class="">Patient Names:{{ Auth::user()->first_name;}}  {{ Auth::user()->last_name;}}</p>
+                    </div>
+                </div>
+                <div class="shadow-bottom"></div>
+                <ul class="list-unstyled menu-categories" id="accordionExample">
+                    <li class="menu menu-heading active">
+                        <div class="heading active text-primary text-white"><div class="badge badge-primary text-white"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span class='text-white'><a href="{{ route('patient.dashboard') }}" class="btn btn-primary  text-white">Complete Registration</a></span></div>
+                    </div>
+                    </li>
+                    <li class="menu active">
+                        <a href="#dashboard" data-toggle="collapse" aria-expanded="true" class="dropdown-toggle">
+                            <div class="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                <span>Ask for Appointment</span>
+                            </div>
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                <span></span>
+                            </div>
+                        </a>
+                        <ul class="collapse submenu recent-submenu mini-recent-submenu list-unstyled show" id="dashboard" data-parent="#accordionExample">
+                             <li class="active">
+                                <a href="{{ route('patient.appointmentRegister') }}">Add Appointmentt </a>
+                            </li>
+                            <li class="active">
+                                <a href="{{ route('patient.myAppointment') }}"> My Appointment Info</a>
+                            </li>
+
+                        </ul>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+        <!--  END SIDEBAR  -->
+       <!--  BEGIN CONTENT AREA  -->
+        <div id="content" class="main-content">
+            <div class="layout-px-spacing">
+
+            @yield('content')
+
+        </div>
+    </div>
+            <div class="footer-wrapper">
+                <div class="footer-section f-section-1">
+                    <p class=""> <a target="_blank" href="#"></a></p>
+                </div>
+                <div class="footer-section f-section-2">
+                     <p class="">Copyright © <?=date('Y')?> <a target="_blank" href="#">Group 1</a> </p>
+                </div>
+            </div>
+        </div>
+
+  <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
+    <script src="{{asset('assets/assets/js/libs/jquery-3.1.1.min.js')}}"></script>
+    <script src="{{asset('assets/bootstrap/js/popper.min.js')}}"></script>
+    <script src="{{asset('assets/bootstrap/js/bootstrap.min.js')}}"></script>
+    <script src="{{asset('assets/plugins/perfect-scrollbar/perfect-scrollbar.min.js')}}"></script>
+    <script src="{{asset('assets/assets/js/app.js')}}"></script>
+    <script>
+        $(document).ready(function() {
+            App.init();
+        });
+
+        var ss = $(".basic").select2({
+    tags: true,
+});
+    </script>
+    <script src="{{asset('assets/assets/js/custom.js')}}"></script>
+    <!-- END GLOBAL MANDATORY SCRIPTS -->
+
+    <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
+    <script src="{{asset('assets/plugins/apex/apexcharts.min.js')}}"></script>
+    <script src="{{asset('assets/assets/js/dashboard/dash_1.js')}}"></script>
+    <script src="{{asset('assets/assets/js/widgets/modules-widgets.js')}}"></script>
+
+    <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
+
+      <!-- BEGIN PAGE LEVEL CUSTOM SCRIPTS -->
+    <script src="{{asset('assets/plugins/table/datatable/datatables.js')}}"></script>
+    <!-- NOTE TO Use Copy CSV Excel PDF Print Options You Must Include These Files  -->
+    <script src="{{asset('assets/plugins/table/datatable/button-ext/dataTables.buttons.min.js')}}"></script>
+    <script src="{{asset('assets/plugins/table/datatable/button-ext/jszip.min.js')}}"></script>
+    <script src="{{asset('assets/plugins/table/datatable/button-ext/buttons.html5.min.js')}}"></script>
+    <script src="{{asset('assets/plugins/table/datatable/button-ext/buttons.print.min.js')}}"></script>
+    <script>
+        $('#html5-extension').DataTable( {
+            "dom": "<'dt--top-section'<'row'<'col-sm-12 col-md-6 d-flex justify-content-md-start justify-content-center'B><'col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-md-0 mt-3'f>>>" +
+        "<'table-responsive'tr>" +
+        "<'dt--bottom-section d-sm-flex justify-content-sm-between text-center'<'dt--pages-count  mb-sm-0 mb-3'i><'dt--pagination'p>>",
+            buttons: {
+                buttons: [
+                    { extend: 'copy', className: 'btn btn-sm' },
+                    { extend: 'csv', className: 'btn btn-sm' },
+                    { extend: 'excel', className: 'btn btn-sm' },
+                    { extend: 'print', className: 'btn btn-sm' }
+
+                ]
+            },
+
+            "oLanguage": {
+                "oPaginate": { "sPrevious": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>', "sNext": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>' },
+                "sInfo": " page _PAGE_ of _PAGES_",
+                "sSearch": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+                "sSearchPlaceholder": "Search...",
+               "sLengthMenu": "Results :  _MENU_",
+            },
+            "stripeClasses": [],
+            "lengthMenu": [7, 10, 20, 50],
+            "pageLength": 7
+        } );
+    </script>
+    <script>
+     //First upload
+     var firstUpload = new FileUploadWithPreview('myFirstImage')
+     //Second upload
+     var secondUpload = new FileUploadWithPreview('mySecondImage')
+
+    </script>
+    <!-- END PAGE LEVEL PLUGINS -->
+
+
+    <!-- END PAGE LEVEL CUSTOM SCRIPTS -->
+    {{-- Addittion actions --}}
+    <script src="{{asset('assets/assets/js/forms/bootstrap_validation/bs_validation_script.js')}}"></script>
+    <script src="{{asset('assets/plugins/bootstrap-maxlength/bootstrap-maxlength.js')}}"></script>
+    <script src="{{asset('assets/plugins/bootstrap-maxlength/custom-bs-maxlength.js')}}"></script>
+    <script src="{{ asset('assets/plugins/file-upload/file-upload-with-preview.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/jquery-step/jquery.steps.min.js')}}"></script>
+    <script src="{{ asset('assets/plugins/jquery-step/custom-jquery.steps.js')}}"></script>
+    {{-- User Profile --}}
+    <script src="{{ asset('assets/plugins/dropify/dropify.min.js')}}"></script>
+    <script src="{{ asset('assets/plugins/blockui/jquery.blockUI.min.js')}}"></script>
+    <!-- <script src="plugins/tagInput/tags-input.js"></script> -->
+    <script src="{{ asset('assets/assets/js/users/account-settings.js')}}"></script>
+  <script src="{{ asset('assets/plugins/select2/select2.min.js')}}"></script>
+    <script src="{{ asset('assets/plugins/select2/custom-select2.js')}}"></script>
+
+    <!--  END CUSTOM SCRIPTS FILE  -->
+    @yield('javascript')
+
+
+</body>
+</html>

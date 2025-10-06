@@ -1,0 +1,51 @@
+@extends('layouts.adminHeader1')
+@section('content')
+@include('sweetalert::alert')
+<div class="row layout-top-spacing" id="cancel-row">
+
+    <div class="col-xl-12 col-lg-12 col-sm-12  layout-spacing">
+        <div class="widget-content widget-content-area br-6">
+            <table id="html5-extension" class="table table-hover non-hover" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>N0</th>
+                        <th>Forest Ouner</th>
+                        <th>Id No</th>
+                        <th>UPI</th>
+                        <th>District</th>
+                        <th>Sector</th>
+                        <th> Cell</th>
+                        <th>Village</th>
+                        <th>Planted Date</th>
+                        <th>Harvested</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <?php $a=1; ?>
+                    @foreach ($data as $item)
+                    <tr>
+                        <td>{{ $a=+1 }}
+                        <td>{{ $item->cit_fname . ' ' .$item->cit_lname }}</td>
+                        <td>{{ $item->cit_nid}}</td>
+                        <td>{{ $item->forest_upi }}</td>
+                        <td>{{ $item->forest_district }}</td>
+                        <td>{{ $item->forest_sector}}</td>
+                        <td>{{ $item->forest_cell }}</td>
+                        <td>{{ $item->forest_village }}</td>
+                        <td>{{ $item->forest_planted_date }}</td>
+                        <td>{{ $item->forest_last_harvested_date }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</div>
+</div>
+</div>
+@endsection
+
+
